@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
   <meta name="theme-color" content="#f7f1e8">
-  <meta name="description" content="玄签：支持中英文的本地梅花易数取象与择时网页。">
-  <title>玄签 1.7 · 梅花易数取象</title>
+  <meta name="description" content="玄签：本地梅花易数取象、万年历与抽卡择时，支持中英文。">
+  <title>玄签 1.8 · 梅花易数取象</title>
   <!-- 原作者：2677133851，栗子哥。1.7：界面与中英文体验优化。 -->
   <style>
     :root {
@@ -137,8 +138,6 @@
     html[lang="en"] h1 { max-width: 630px; font-family: Georgia, var(--serif); font-size: clamp(58px, 7vw, 96px); letter-spacing: -.035em; }
     .hero-sub { max-width: 570px; margin: 0; color: var(--ink-soft); font: 400 17px/1.9 var(--serif); letter-spacing: .035em; }
     html[lang="en"] .hero-sub { font-family: var(--sans); font-size: 16px; line-height: 1.75; letter-spacing: 0; }
-    .hero-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 27px; }
-    .hero-tags span { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(255, 250, 242, .7); font-size: 11px; }
     .hero-cta { display: inline-flex; align-items: center; gap: 18px; margin-top: 34px; padding: 14px 21px; border-radius: 999px; color: #fff; background: var(--teal); text-decoration: none; font-size: 13px; box-shadow: 0 10px 26px rgba(36, 73, 216, .22); transition: transform .2s, background .2s; }
     .hero-cta:hover { transform: translateY(-2px); background: var(--teal-dark); }
     .hero-cta span:last-child { font-size: 18px; }
@@ -217,12 +216,6 @@
     .example-chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); background: rgba(255, 250, 243, .72); cursor: pointer; font-size: 11px; transition: .2s; }
     .example-chip::before { content: "↗"; color: var(--gold); }
     .example-chip:hover { border-color: var(--line-strong); color: var(--teal); background: var(--teal-soft); transform: translateY(-1px); }
-    .creator-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 19px; padding: 0 5px; }
-    .creator-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .creator-links a { color: var(--muted); font-size: 11px; text-decoration: none; }
-    .creator-links a:hover { color: var(--teal); }
-    .contact-link { color: var(--teal); font-size: 11px; text-decoration: none; white-space: nowrap; }
-
     /* Result */
     .result { padding: 14px 0 82px; }
     .result-heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
@@ -374,7 +367,7 @@
     .board-sheet .tip { margin: 0 0 16px; color: var(--muted); font-size: 11px; line-height: 1.75; }
     .board-field { display: grid; gap: 6px; margin-bottom: 13px; }
     .board-field > label { color: var(--ink-soft); font-size: 11px; font-weight: 600; }
-    .board-field input[type="text"], .board-field input[type="url"], .board-field select { width: 100%; min-height: 41px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; outline: none; color: var(--ink); background: #fffaf3; font-size: 12px; }
+    .board-field input[type="text"], .board-field select { width: 100%; min-height: 41px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; outline: none; color: var(--ink); background: #fffaf3; font-size: 12px; }
     .board-field input:focus, .board-field select:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(36, 73, 216, .09); }
     .avatar-row { grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 13px; }
     .avatar-preview { width: 88px; height: 88px; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: #fff; }
@@ -430,7 +423,6 @@
       h1, html[lang="en"] h1 { margin: 21px 0 17px; font-size: clamp(58px, 19vw, 82px); }
       html[lang="en"] h1 { font-size: clamp(48px, 15vw, 70px); }
       .hero-sub { max-width: 520px; font-size: 15px; }
-      .hero-tags { justify-content: center; }
       .armillary-stage { width: 100%; min-height: 335px; }
       .armillary-stage::before { width: 300px; height: 300px; }
       .armillary { width: 290px; height: 290px; transform: scale(.86) rotateX(-19deg) rotateY(-26deg); }
@@ -448,7 +440,6 @@
       .input-footer { align-items: stretch; flex-direction: column; gap: 15px; }
       .primary-button { width: 100%; }
       .examples-head { align-items: flex-start; flex-direction: column; gap: 5px; }
-      .creator-row { align-items: flex-start; flex-direction: column; gap: 12px; }
       .result { padding-bottom: 58px; }
       .empty-result { grid-template-columns: 1fr; padding: 25px; text-align: center; }
       .empty-symbol { margin: auto; }
@@ -474,9 +465,10 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="./calendar.css">
 </head>
 <body>
   <canvas id="dust" aria-hidden="true"></canvas>
@@ -487,7 +479,7 @@
         <span class="seal" aria-hidden="true">玄</span>
         <span>
           <span class="brand-name" data-i18n="brand">玄签</span>
-          <span class="brand-edition">XUAN QIAN · 1.7 BILINGUAL</span>
+          <span class="brand-edition">XUAN QIAN · 1.8 BILINGUAL</span>
         </span>
       </a>
       <div class="top-actions">
@@ -496,6 +488,10 @@
           <a href="#result" data-i18n="navResult">查看卦象</a>
           <a href="#board" data-i18n="navBoard">五行类象</a>
         </nav>
+        <button class="cal-link nav-calendar" id="navCalendar" type="button" aria-haspopup="dialog" aria-controls="almanac" data-i18n-aria="almanac">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" width="18" height="18"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>
+          <span data-i18n="almanac">万年历</span>
+        </button>
         <span class="local-badge" data-i18n="localBadge">本地推演 · 内容不上传</span>
         <div class="language-switch" role="group" aria-label="语言切换" data-i18n-aria="languageLabel">
           <button type="button" id="langZh" aria-pressed="true">中文</button>
@@ -508,15 +504,26 @@
   <main id="top" class="wrap">
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <div class="eyebrow" data-i18n="heroEyebrow">A LITTLE RITUAL FOR YOUR WISH · 玄签 1.7</div>
+        <div class="eyebrow" data-i18n="heroEyebrow">A LITTLE RITUAL FOR YOUR WISH · 玄签 1.8</div>
         <h1 id="heroTitle" data-i18n="heroTitle">玄签</h1>
         <p class="hero-sub" data-i18n="heroSub">把所问交给年月日时，循本卦、互卦与变卦，看看此刻的机锋。</p>
-        <div class="hero-tags">
-          <span data-i18n="tagOne">梅花易数 · 四种起卦</span>
-          <span data-i18n="tagTwo">中英文同步解象</span>
-          <span data-i18n="tagThree">无需账号 · 本地完成</span>
-        </div>
         <a class="hero-cta" href="#entry"><span data-i18n="heroCta">写下此刻所问</span><span aria-hidden="true">↓</span></a>
+        <section class="draw-week" id="drawWeek" aria-labelledby="weekTitle">
+          <div class="cal-bar">
+            <h2 id="weekTitle" data-i18n="drawCalendar">抽卡日历</h2>
+            <span class="week-range mono" id="weekRange"></span>
+            <button type="button" class="cal-link" id="expandCalendar" aria-haspopup="dialog" aria-controls="almanac">
+              <span data-i18n="expandCalendar">展开万年历</span>
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>
+            </button>
+          </div>
+          <div class="cal-grid" id="weekDays"></div>
+          <div class="cal-bar week-summary">
+            <span class="cal-star" aria-hidden="true">✦</span><span data-i18n="drawPick">推荐抽卡</span>
+            <strong id="weekPick"></strong>
+            <button type="button" class="cal-link" id="useWeekPick"><span data-i18n="usePick">带入起卦</span> →</button>
+          </div>
+        </section>
       </div>
       <div class="armillary-stage" id="armillaryStage">
         <div class="armillary-hint" data-i18n="armillaryHint">拖动星仪 · 方向键亦可旋转</div>
@@ -552,6 +559,10 @@
         <div class="casting-body">
           <p class="mode-description" id="modeDescription"></p>
 
+          <div class="cal-time" id="calendarTime" hidden>
+            <button type="button" id="changeTime" class="cal-link" aria-haspopup="dialog" aria-controls="almanac"></button>
+            <button type="button" id="clearTime" class="cal-link" data-i18n="clearTime">取消选时</button>
+          </div>
           <div id="promptArea">
             <label class="field-label" for="prompt">
               <span data-i18n="questionLabel">所问之事</span>
@@ -600,15 +611,6 @@
             <div class="example-chips" id="exampleChips"></div>
           </div>
         </div>
-      </div>
-
-      <div class="creator-row">
-        <div class="creator-links">
-          <a href="https://www.douyin.com/user/MS4wLjABAAAAf8wEW4836Usm0HYqRodZmckClkF5yFhpjg5sxWwsMh5NfuWXkyr_uE3lvGj_8I4w?from_tab_name=main" target="_blank" rel="noopener noreferrer" data-i18n="douyin">抖音主页 ↗</a>
-          <a href="https://www.xiaohongshu.com/user/profile/68e7874b000000003201cc4f" target="_blank" rel="noopener noreferrer" data-i18n="rednote">小红书 ↗</a>
-          <a href="https://space.bilibili.com/510195231?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" data-i18n="bilibili">B 站主页 ↗</a>
-        </div>
-        <a class="contact-link" href="mailto:2677133851@qq.com?subject=%E7%BD%91%E9%A1%B5%E7%A7%81%E4%BF%A1" data-i18n="contact">联系创作者 ↗</a>
       </div>
     </section>
 
@@ -754,19 +756,14 @@
     <div class="board-modal" id="entryModal" hidden>
       <div class="board-sheet" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
         <h3 id="entryModalTitle" data-i18n="entrySheetTitle">编辑词条</h3>
-        <p class="tip" data-i18n="entryTip">头像建议用正方形图片；上传的图片会压缩到 480px 以内再存进本机。</p>
+        <p class="tip" data-i18n="entryTip">头像建议用正方形图片；上传的图片会压缩到 400px 以内再存进本机。</p>
         <div class="board-field avatar-row">
           <div class="avatar-preview"><img id="entryPreview" alt=""></div>
           <div class="avatar-tools">
             <label class="board-btn" for="entryFile" data-i18n="entryUpload">上传图片</label>
             <input type="file" id="entryFile" accept="image/*" hidden>
-            <button class="board-btn" type="button" id="entryUrlToggle" data-i18n="entryUrlToggle">用图片地址</button>
             <button class="board-btn ghost" type="button" id="entryClear" data-i18n="entryClear">清空头像</button>
           </div>
-        </div>
-        <div class="board-field" id="entryUrlField" hidden>
-          <label for="entryUrl" data-i18n="entryUrlLabel">图片地址</label>
-          <input type="url" id="entryUrl" placeholder="https://…">
         </div>
         <div class="board-field">
           <label for="entryName" data-i18n="entryNameLabel">名称</label>
@@ -835,6 +832,41 @@
     </div>
   </main>
 
+  <dialog class="almanac" id="almanac" aria-labelledby="almanacTitle">
+    <div class="almanac-page">
+      <div class="cal-bar almanac-head">
+        <h2 id="almanacTitle" data-i18n="almanac">万年历</h2>
+        <span class="mono">1900 — 2100</span>
+        <button type="button" class="cal-link" id="closeCalendar"><span data-i18n="collapseCalendar">收起</span> <span class="cal-close" aria-hidden="true">×</span></button>
+      </div>
+      <div class="almanac-layout">
+        <div class="almanac-month">
+          <div class="cal-controls">
+            <button type="button" id="prevMonth" data-i18n-aria="prevMonth">‹</button>
+            <select id="calYear" data-i18n-aria="calYear"></select>
+            <select id="calMonth" data-i18n-aria="calMonth"></select>
+            <button type="button" id="nextMonth" data-i18n-aria="nextMonth">›</button>
+            <button type="button" id="calToday" data-i18n="calToday">今天</button>
+          </div>
+          <div class="cal-grid cal-weekdays" id="calWeekdays" aria-hidden="true"></div>
+          <div class="cal-grid cal-month-days" id="calDays" role="group"></div>
+          <div class="cal-legend">
+            <span><i class="cal-star" aria-hidden="true">✦</i> <span data-i18n="drawPick">推荐抽卡</span></span>
+            <span class="legend-today" data-i18n="calToday">今天</span>
+            <span class="legend-term" data-i18n="calTerms">节气</span>
+            <span class="legend-fest" data-i18n="calFests">节日</span>
+          </div>
+        </div>
+        <section class="cal-detail" aria-live="polite" aria-atomic="true">
+          <div id="dayInfo"></div>
+          <div class="draw-detail" id="drawInfo"></div>
+          <button type="button" class="primary-button" id="useCalendarDay"><span data-i18n="useCalendarDay">用此时间起卦</span><span class="arrow" aria-hidden="true">→</span></button>
+          <p class="cal-note" data-i18n="calNote">仅供娱乐，不改变抽卡概率。</p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="footer wrap">
     <span><b data-i18n="footerBrand">玄签 · 时序推演</b> <span data-i18n="footerMethod">／ 以传统取象规则推演，体用生克参看</span></span>
     <span data-i18n="footerDisclaimer">文化娱乐与自我反思用途 · 不能推定游戏概率或现实结果</span>
@@ -849,6 +881,8 @@
   <script src="./data/place.js"></script>
   <script src="./data/personas.js"></script>
   <script src="./data/pool.js"></script>
+  <script src="./data/calendar.js"></script>
+  <script src="./calendar.js"></script>
 
   <script>
     'use strict';
@@ -864,11 +898,11 @@
 
     const copy = {
       zh: {
-        pageTitle: '玄签 1.7 · 梅花易数取象', brandHome: '玄签首页', pageNav: '页面导航', languageLabel: '语言切换',
+        pageTitle: '玄签 1.8 · 梅花易数取象', brandHome: '玄签首页', pageNav: '页面导航', languageLabel: '语言切换',
         brand: '玄签', navAsk: '写下所问', navResult: '查看卦象', navBoard: '五行类象', localBadge: '本地推演 · 内容不上传',
-        heroEyebrow: 'A LITTLE RITUAL FOR YOUR WISH · 玄签 1.7', heroTitle: '玄签',
+        heroEyebrow: 'A LITTLE RITUAL FOR YOUR WISH · 玄签 1.8', heroTitle: '玄签',
         heroSub: '把所问交给年月日时，循本卦、互卦与变卦，看看此刻的机锋。',
-        tagOne: '梅花易数 · 四种起卦', tagTwo: '中英文同步解象', tagThree: '无需账号 · 本地完成', heroCta: '写下此刻所问',
+        heroCta: '写下此刻所问',
         armillaryHint: '拖动星仪 · 方向键亦可旋转', armillaryAria: '可拖动或用方向键旋转的三维星仪', armillaryCaption: '天时 · 人意 · 机缘',
         entryTitle: '选择你的起卦方式', entryNote: '从当下时间、已有卦象、随机取数或数字开始。所有计算只在此浏览器中进行。',
         modeLabel: '起卦方式', modeTime: '时起卦', modeManual: '卦象分析', modeRandom: '随机起卦', modeNumeric: '数字起卦',
@@ -878,7 +912,11 @@
         manualNote: '动爻从最下方初爻起、自下而上，用于确定体卦与用卦。下方会校验输入卦象关系。',
         numberLabel: '起卦数字（1—6 位）', numericNote: '前后拆分取上下卦，数字和取动爻；余数为零按 8 或 6 计。',
         examplesTitle: '不知道怎样写？试试一个示例', examplesTip: '点击填入，可再按实际情况修改',
-        douyin: '抖音主页 ↗', rednote: '小红书 ↗', bilibili: 'B 站主页 ↗', contact: '联系创作者 ↗',
+        almanac: '万年历', drawCalendar: '抽卡日历', expandCalendar: '展开万年历', collapseCalendar: '收起',
+        calYear: '年份', calMonth: '月份', prevMonth: '上个月', nextMonth: '下个月', calToday: '今天', calTerms: '节气', calFests: '节日',
+        drawPick: '推荐抽卡', usePick: '带入起卦', useCalendarDay: '用此时间起卦', clearTime: '取消选时',
+        calNote: '从今天起，每 7 天按体用、月令和时支择两日。仅供娱乐，不改变抽卡概率。',
+        pickedDesc: '按万年历选定的时间起卦，优先于问题中的时间。点击日期可重新选择。',
         resultEmptyTitle: '此刻，静候一问', resultEmptyMeta: '完成推演后，这里会显示起卦信息与动爻', resultTitle: '此刻宜顺势而为',
         emptyHeading: '卦盘尚未展开', emptyCopy: '选择一种方式并完成推演，即可查看取象时段、体用关系、三卦变化与爻辞取意。',
         momentLabel: 'FAVORED MOMENT · 取象时段', directionLabel: '方位建议', hexPanelLabel: '梅花易数 · 三卦卦盘',
@@ -907,11 +945,11 @@
         seriesNameLabel: '系列名称', seriesNoteLabel: '一句话说明（可留空）', seriesDelete: '删除此系列',
         boardSeriesDeleteAsk: '删除「{name}」以及里面所有牌面？删掉后不能恢复。', boardLastSeries: '至少要保留一个系列',
         boardSeriesSaved: '系列已保存', boardSeriesCreated: '已新增系列', boardSeriesDeleted: '系列已删除',
-        entrySheetTitle: '编辑词条', entryTip: '头像建议用正方形图片；上传的图片会压缩到 480px 以内再存进本机。',
-        entryUpload: '上传图片', entryUrlToggle: '用图片地址', entryClear: '清空头像', entryUrlLabel: '图片地址',
+        entrySheetTitle: '编辑词条', entryTip: '头像建议用正方形图片；上传的图片会压缩到 400px 以内再存进本机。',
+        entryUpload: '上传图片', entryClear: '清空头像',
         entryNameLabel: '名称', entryNoteLabel: '类象 / 备注（可留空）', entryRowLabel: '所属五行', entryDelete: '删除',
         sheetCancel: '取消', sheetSave: '保存', boardSaved: '已保存到本机', boardEmptyName: '未命名',
-        boardPngTaint: '头像含外链图片，无法导出；把头像改为本地上传即可。', boardPngDone: '图片已导出',
+        boardPngTaint: '图片导出失败，请检查本地头像后重试。', boardPngDone: '图片已导出',
         boardImportBad: '这个 JSON 不像本板的导出文件', boardImportOk: '已导入牌面', boardImportSeries: '导入的系列', boardResetAsk: '恢复默认会覆盖当前的改名与换头像，继续吗？',
         footerBrand: '玄签 · 时序推演', footerMethod: '／ 以传统取象规则推演，体用生克参看', footerDisclaimer: '文化娱乐与自我反思用途 · 不能推定游戏概率或现实结果',
         descTime: '输入人物、时间与所问之事，以农历年月日时取数起卦。支持“今晚九点”“明天上午十点”等写法。',
@@ -926,11 +964,11 @@
         lunarError: '浏览器未能读取农历日期，请使用较新的浏览器。', genericError: '推演遇到问题，请刷新后重试'
       },
       en: {
-        pageTitle: 'Xuan Qian 1.7 · Plum Blossom Numerology', brandHome: 'Xuan Qian home', pageNav: 'Page navigation', languageLabel: 'Language switch',
+        pageTitle: 'Xuan Qian 1.8 · Plum Blossom Numerology', brandHome: 'Xuan Qian home', pageNav: 'Page navigation', languageLabel: 'Language switch',
         brand: 'Xuan Qian', navAsk: 'Ask a question', navResult: 'Your reading', navBoard: 'Element board', localBadge: 'Local reading · Nothing uploaded',
-        heroEyebrow: 'A LITTLE RITUAL FOR YOUR WISH · EDITION 1.7', heroTitle: 'Xuan Qian',
+        heroEyebrow: 'A LITTLE RITUAL FOR YOUR WISH · EDITION 1.8', heroTitle: 'Xuan Qian',
         heroSub: 'Offer a question to the present moment. Explore the primary, mutual, and changed hexagrams as a quiet ritual for reflection.',
-        tagOne: 'Plum Blossom Numerology', tagTwo: 'Chinese & English readings', tagThree: 'No account · Fully local', heroCta: 'Write your question',
+        heroCta: 'Write your question',
         armillaryHint: 'Drag to rotate · Arrow keys work too', armillaryAria: 'Interactive three-dimensional armillary sphere; drag or use arrow keys to rotate', armillaryCaption: 'TIME · INTENTION · CHANCE',
         entryTitle: 'Choose your casting method', entryNote: 'Begin with the present time, an existing hexagram, a random cast, or a number. Every calculation stays in this browser.',
         modeLabel: 'Casting methods', modeTime: 'By time', modeManual: 'Hexagram analysis', modeRandom: 'Random cast', modeNumeric: 'By numbers',
@@ -940,7 +978,11 @@
         manualNote: 'Lines are counted upward from the bottom. The moving line determines the Body and Use trigrams; consistency is checked below.',
         numberLabel: 'Casting number (1–6 digits)', numericNote: 'The digits are split for the upper and lower trigrams; their sum determines the moving line. A zero remainder counts as 8 or 6.',
         examplesTitle: 'Not sure what to write? Try an example', examplesTip: 'Select one to fill the field, then edit it freely',
-        douyin: 'Douyin ↗', rednote: 'Xiaohongshu ↗', bilibili: 'Bilibili ↗', contact: 'Contact the creator ↗',
+        almanac: 'Calendar', drawCalendar: 'Draw calendar', expandCalendar: 'Full calendar', collapseCalendar: 'Close',
+        calYear: 'Year', calMonth: 'Month', prevMonth: 'Previous month', nextMonth: 'Next month', calToday: 'Today', calTerms: 'Solar term', calFests: 'Festival',
+        drawPick: 'Draw pick', usePick: 'Use time', useCalendarDay: 'Use this time to cast', clearTime: 'Clear time',
+        calNote: 'Two picks per seven days from today, based on Body, Use, season and hour. For fun only; game odds are unchanged.',
+        pickedDesc: 'The calendar time overrides dates in your question. Select the date to change it.',
         resultEmptyTitle: 'A quiet moment awaits', resultEmptyMeta: 'Your casting details and moving line will appear here', resultTitle: 'Move with the moment',
         emptyHeading: 'Your hexagrams are not cast yet', emptyCopy: 'Choose a method and cast to reveal a reflective time window, Body–Use relations, three hexagrams, and the moving line.',
         momentLabel: 'FAVORED MOMENT · TIME WINDOW', directionLabel: 'Direction', hexPanelLabel: 'PLUM BLOSSOM · HEXAGRAM MAP',
@@ -969,11 +1011,11 @@
         seriesNameLabel: 'Series name', seriesNoteLabel: 'One-line note (optional)', seriesDelete: 'Delete this series',
         boardSeriesDeleteAsk: 'Delete "{name}" and every face in it? This cannot be undone.', boardLastSeries: 'Keep at least one series',
         boardSeriesSaved: 'Series saved', boardSeriesCreated: 'Series created', boardSeriesDeleted: 'Series deleted',
-        entrySheetTitle: 'Edit entry', entryTip: 'Square pictures work best; uploads are compressed to 480px before being saved locally.',
-        entryUpload: 'Upload', entryUrlToggle: 'Use image URL', entryClear: 'Clear picture', entryUrlLabel: 'Image URL',
+        entrySheetTitle: 'Edit entry', entryTip: 'Square pictures work best; uploads are compressed to 400px before being saved locally.',
+        entryUpload: 'Upload', entryClear: 'Clear picture',
         entryNameLabel: 'Name', entryNoteLabel: 'Image / note (optional)', entryRowLabel: 'Phase row', entryDelete: 'Delete',
         sheetCancel: 'Cancel', sheetSave: 'Save', boardSaved: 'Saved on this device', boardEmptyName: 'Untitled',
-        boardPngTaint: 'This board holds a remote image, so the PNG cannot be exported. Upload the picture locally instead.', boardPngDone: 'Image exported',
+        boardPngTaint: 'Image export failed. Check the local pictures and try again.', boardPngDone: 'Image exported',
         boardImportBad: 'That JSON is not an export of this board', boardImportOk: 'Board imported', boardImportSeries: 'Imported series', boardResetAsk: 'Restoring defaults overwrites the current names and pictures. Continue?',
         footerBrand: 'Xuan Qian · A ritual of time', footerMethod: '／ Traditional symbolism and Body–Use relationships', footerDisclaimer: 'For cultural reflection and entertainment · Does not predict game odds or real-world outcomes',
         descTime: 'Enter a person, time, and question to cast from the lunar date and double-hour. Phrases such as “tonight at 9 PM” and “tomorrow at 10 AM” are supported.',
@@ -1077,7 +1119,8 @@
       ).join('');
       $$('.example-chip').forEach(button => button.addEventListener('click', () => {
         const example = examples[Number(button.dataset.example)];
-        if (activeMode !== 'time') setMode('time');
+        pickedTime = null;
+        setMode('time');
         promptBox.value = lang === 'zh' ? example.textZh : example.textEn;
         updateCharCount();
         promptBox.focus();
@@ -1101,7 +1144,38 @@
       });
     }
 
+    let pickedTime = null;
+
+    function applyCalendarTime(date) {
+      pickedTime = date;
+      setMode('time');
+      if (!promptBox.value.trim()) {
+        promptBox.value = lang === 'zh' ? '我准备为新角色抽卡，想看看这个时段的卦象。' : 'I plan to draw for a new game character. What does this time suggest?';
+        updateCharCount();
+      }
+      promptBox.focus({ preventScroll: true });
+      $('#entry').scrollIntoView({ block: 'start' });
+    }
+
+    function refreshPickedTime() {
+      $('#calendarTime').hidden = !pickedTime;
+      if (pickedTime) {
+        const stamp = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-GB', {
+          year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        }).format(pickedTime);
+        $('#changeTime').textContent = `${t('almanac')} · ${stamp}`;
+        $('#modeDescription').textContent = t('pickedDesc');
+      }
+    }
+    $('#clearTime').addEventListener('click', () => {
+      pickedTime = null;
+      setMode('time');
+      promptBox.focus();
+    });
+    $('#changeTime').addEventListener('click', () => XQCalendar.open(pickedTime));
+
     function setMode(mode) {
+      if (mode !== 'time') pickedTime = null;
       activeMode = mode;
       $$('.mode-tab').forEach(button => {
         const selected = button.dataset.mode === mode;
@@ -1116,6 +1190,7 @@
       const descriptions = { time: t('descTime'), manual: t('descManual'), random: t('descRandom'), numeric: t('descNumeric') };
       const hints = { time: t('hintTime'), manual: t('hintManual'), random: t('hintRandom'), numeric: t('hintNumeric') };
       $('#modeDescription').textContent = descriptions[mode];
+      refreshPickedTime();
       $('#inputHint').textContent = hints[mode];
       $('#generateText').textContent = mode === 'random' ? t('generateRandom') : t('generate');
     }
@@ -1134,6 +1209,9 @@
       setMode(activeMode);
       refreshManualCheck();
       renderExamples();
+      XQCalendar.refresh();
+      renderTabs();
+      renderPool();
       renderBoard();
       if (lastReading) renderReading(lastReading, false);
     }
@@ -1165,6 +1243,8 @@
     }
 
     function getLunarParts(date) {
+      const local = XQCalendar.lunarParts(date);
+      if (local) return local;
       const fmt = new Intl.DateTimeFormat('zh-CN-u-ca-chinese-nu-latn', { year:'numeric', month:'numeric', day:'numeric' });
       const parts = Object.fromEntries(fmt.formatToParts(date).map(part => [part.type, part.value]));
       const names = { '正':1,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10,'十一':11,'十二':12,'冬':11,'腊':12 };
@@ -1179,16 +1259,22 @@
       return { year, month, day, monthText:parts.month, stem:stems[cycle % 10], branch:branches[cycle % 12], ganzhi:stems[cycle % 10] + branches[cycle % 12] };
     }
 
+    // 日历择时和正式推演共用同一套时支、体用及月令规则。
+    const branchElements = ['水','土','木','木','土','火','火','土','金','金','土','水'];
+    const favorableRelations = ['用生体','比和','体克用'];
     function getJieqiMonthBranch(date) {
-      const month = date.getMonth() + 1;
-      const day = date.getDate();
-      const terms = [[1,6,'丑'],[2,4,'寅'],[3,6,'卯'],[4,5,'辰'],[5,6,'巳'],[6,6,'午'],[7,7,'未'],[8,8,'申'],[9,8,'酉'],[10,8,'戌'],[11,7,'亥'],[12,7,'子']];
-      let branch = '丑';
-      for (const [termMonth, termDay, termBranch] of terms) {
-        if (month > termMonth || (month === termMonth && day >= termDay)) branch = termBranch;
-        else break;
-      }
-      return branch;
+      const m = date.getMonth();
+      const firstTerm = window.XQ_CALENDAR[date.getFullYear()]?.[2][m * 2] ?? [6,4,6,5,6,6,7,8,8,8,7,7][m];
+      return shichen[(m + Number(date.getDate() >= firstTerm)) % 12];
+    }
+
+    function timeCast(lunar, branchNum) {
+      const sum = shichen.indexOf(lunar.branch) + 1 + lunar.month + lunar.day;
+      return { upper: GUA[mod(sum, 8)], lower: GUA[mod(sum + branchNum, 8)], moving: mod(sum + branchNum, 6) };
+    }
+
+    function bodyAndUse(upper, lower, moving) {
+      return moving <= 3 ? { ti: upper, yong: lower } : { ti: lower, yong: upper };
     }
 
     function parseDateTime(raw) {
@@ -1197,7 +1283,7 @@
       else if (/(明天|tomorrow)/i.test(raw)) date.setDate(date.getDate() + 1);
       else if (/(昨天|yesterday)/i.test(raw)) date.setDate(date.getDate() - 1);
 
-      const dateMatch = raw.match(/(20\d{2})[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})/);
+      const dateMatch = raw.match(/(19\d{2}|20\d{2}|2100)[年\/.\-](\d{1,2})[月\/.\-](\d{1,2})/);
       if (dateMatch) date.setFullYear(+dateMatch[1], +dateMatch[2] - 1, +dateMatch[3]);
 
       let hour = null;
@@ -1290,23 +1376,23 @@
         return null;
       }
 
-      const dt = parseDateTime(raw);
+      const usePicked = activeMode === 'time' && !!pickedTime;
+      const dt = usePicked ? new Date(pickedTime) : parseDateTime(raw);
       const hour = dt.getHours();
       const branchIndex = Math.floor(((hour + 1) % 24) / 2);
       const branch = shichen[branchIndex];
       const branchNum = branchIndex + 1;
       const lunar = activeMode === 'time' ? getLunarParts(dt) : null;
       const monthBranch = getJieqiMonthBranch(dt);
-      const monthWx = {寅:'木',卯:'木',辰:'土',巳:'火',午:'火',未:'土',申:'金',酉:'金',戌:'土',亥:'水',子:'水',丑:'土'}[monthBranch];
+      const monthWx = branchElements[shichen.indexOf(monthBranch)];
       const yearBranchNum = lunar ? shichen.indexOf(lunar.branch) + 1 : 0;
-      const seasonalElement = ['辰','戌','丑','未'].includes(monthBranch) ? '土' : ['寅','卯'].includes(monthBranch) ? '木' : ['巳','午'].includes(monthBranch) ? '火' : ['申','酉'].includes(monthBranch) ? '金' : '水';
       const seasonalPhase = (wx) => {
         const generates = {木:'火',火:'土',土:'金',金:'水',水:'木'};
         const controls = {木:'土',土:'水',水:'火',火:'金',金:'木'};
-        if (wx === seasonalElement) return '旺';
-        if (generates[seasonalElement] === wx) return '相';
-        if (generates[wx] === seasonalElement) return '休';
-        if (controls[wx] === seasonalElement) return '囚';
+        if (wx === monthWx) return '旺';
+        if (generates[monthWx] === wx) return '相';
+        if (generates[wx] === monthWx) return '休';
+        if (controls[wx] === monthWx) return '囚';
         return '死';
       };
 
@@ -1336,10 +1422,7 @@
         lower = GUA[1 + Math.floor(Math.random() * 8)];
         moving = 1 + Math.floor(Math.random() * 6);
       } else {
-        const upperSum = yearBranchNum + lunar.month + lunar.day;
-        upper = GUA[mod(upperSum, 8)];
-        lower = GUA[mod(upperSum + branchNum, 8)];
-        moving = mod(upperSum + branchNum, 6);
+        ({ upper, lower, moving } = timeCast(lunar, branchNum));
       }
 
       const lines = [...lower.lines, ...upper.lines];
@@ -1347,13 +1430,11 @@
       const mutual = providedMutual || [lines[1],lines[2],lines[3],lines[2],lines[3],lines[4]];
       const reading = {
         mode:activeMode, raw, digits, dt, branch, branchNum, lunar, monthBranch, monthWx, yearBranchNum,
-        upper, lower, moving, changed, mutual,
+        upper, lower, moving, changed, mutual, usePicked, ...bodyAndUse(upper, lower, moving),
         changedUpper:byLines(changed.slice(3)), changedLower:byLines(changed.slice(0,3)),
         mutualUpper:byLines(mutual.slice(3)), mutualLower:byLines(mutual.slice(0,3)),
         seasonalPhase
       };
-      reading.ti = moving <= 3 ? upper : lower;
-      reading.yong = moving <= 3 ? lower : upper;
       reading.bodySeasonPhase = seasonalPhase(reading.ti.wx);
       reading.bodyMutual = moving <= 3 ? reading.mutualUpper : reading.mutualLower;
       reading.useMutual = moving <= 3 ? reading.mutualLower : reading.mutualUpper;
@@ -1369,11 +1450,9 @@
       const useMutualRel = rel(r.ti.wx, r.useMutual.wx);
       const changedRel = rel(r.ti.wx, r.changedUse.wx);
       const good = (relation === '用生体' || relation === '比和' || relation === '体克用') && !bodyWeak;
-      const favorableRelations = ['用生体','比和','体克用'];
-      const branchElements = ['水','土','木','木','土','火','火','土','金','金','土','水'];
       const favorableBranches = shichen.filter((_, index) => favorableRelations.includes(rel(r.ti.wx, branchElements[index])));
       const bestIndex = shichen.findIndex((_, index) => favorableRelations.includes(rel(r.ti.wx, branchElements[index])));
-      const safeBestIndex = bestIndex < 0 ? 0 : bestIndex;
+      const safeBestIndex = r.usePicked ? r.branchNum - 1 : Math.max(bestIndex, 0);
       $('#time').innerHTML = hourRanges[safeBestIndex].replace('–', '<em>—</em>');
 
       const dateText = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-US', { year:'numeric', month:lang === 'zh' ? '2-digit' : 'short', day:'2-digit' }).format(r.dt);
@@ -1687,6 +1766,8 @@
     const BOARD_KEY_V2 = 'xuanqian.board.v2';
     const BOARD_KEY_V1 = 'xuanqian.board.v1';
     const escapeHtml = (value) => String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // 旧版本可保存远程地址。读取时只使用内嵌图片，不覆盖旧存档。
+    const localPortrait = src => typeof src === 'string' && /^data:image\//i.test(src) ? src : '';
     const PERSONA_PLACEHOLDER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#f4eee3"/><circle cx="60" cy="46" r="19" fill="#cbd3e6"/><path d="M20 114c3-25 18-36 40-36s37 11 40 36z" fill="#cbd3e6"/></svg>');
     /* 新建系列时沿用这一套五行行与气性说明 */
@@ -1893,8 +1974,6 @@
       $('#entryPreview').src = boardDraftSrc || PERSONA_PLACEHOLDER;
       $('#entryName').value = entry.name || '';
       $('#entryNote').value = entry.note || '';
-      $('#entryUrlField').hidden = true;
-      $('#entryUrl').value = /^https?:/i.test(boardDraftSrc) ? boardDraftSrc : '';
       $('#entryRow').innerHTML = `<option value="pool" ${zone === 'pool' ? 'selected' : ''}>${t('entryRowPool')}</option>`
         + board.map((row) => `<option value="${escapeHtml(row.key)}" ${row.key === zone ? 'selected' : ''}>${escapeHtml(row.label)}</option>`).join('');
       $('#entryModal').hidden = false;
@@ -2047,8 +2126,6 @@
 
     async function exportBoardPng() {
       if (!board || !board.length) return;
-      const remote = board.some((row) => row.entries.some((entry) => /^https?:/i.test(entry.src || '')));
-      if (remote) { showToast(t('boardPngTaint'), 3600); return; }
       const left = poolOf(seriesNow()).length;
       if (left) showToast(t('boardPoolLeft').replace('{n}', left), 2600);
       const images = new Map();
@@ -2175,7 +2252,7 @@
         id: String(entry.id || fallbackId),
         name: String(entry.name || t('boardEmptyName')).slice(0, 24),
         note: String(entry.note || '').slice(0, 40),
-        src: typeof entry.src === 'string' ? entry.src : ''
+        src: localPortrait(entry.src)
       };
     }
 
@@ -2284,6 +2361,11 @@
     function initBoard() {
       const state = boardLoad();
       boards = state.boards;
+      for (const series of boards) {
+        for (const list of [poolOf(series), ...series.rows.map(row => row.entries)]) {
+          for (const entry of list) entry.src = localPortrait(entry.src);
+        }
+      }
       activeId = state.active || boards[0].id;
       if (!boards.some((item) => item.id === activeId)) activeId = boards[0].id;
       board = boards.find((item) => item.id === activeId).rows;
@@ -2430,20 +2512,8 @@
         boardDraftSrc = await shrinkImage(dataUrl);
         $('#entryPreview').src = boardDraftSrc;
       });
-      $('#entryUrlToggle').addEventListener('click', () => {
-        const field = $('#entryUrlField');
-        field.hidden = !field.hidden;
-        if (!field.hidden) $('#entryUrl').focus();
-      });
-      $('#entryUrl').addEventListener('input', () => {
-        const value = $('#entryUrl').value.trim();
-        if (!value) return;
-        boardDraftSrc = value;
-        $('#entryPreview').src = value;
-      });
       $('#entryClear').addEventListener('click', () => {
         boardDraftSrc = '';
-        $('#entryUrl').value = '';
         $('#entryPreview').src = PERSONA_PLACEHOLDER;
       });
       $('#entrySave').addEventListener('click', saveEntryEditor);
@@ -2492,6 +2562,7 @@
     }
 
     initBoard();
+    XQCalendar.init();
     buildHexOptions();
     manualBen.value = '坤离';
     manualHu.value = '震坎';
